@@ -1345,6 +1345,32 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
 @media(prefers-reduced-motion:reduce){#milesLauncher:before{animation:none}}
 
 </style>
+<style>
+/* Initial Customer Call exception warning */
+#initialNoCallDialog{width:min(480px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:25px;border:1px solid #eadce6;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #1a15234a;font-family:inherit}
+#initialNoCallDialog::backdrop{background:rgba(26,21,35,.58)}
+#initialNoCallDialog .call-warning-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#fff1db;color:#986000;margin-bottom:14px}
+#initialNoCallDialog h3{font-size:21px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+#initialNoCallDialog p{font-size:14px;line-height:1.55;margin:0 0 12px;color:#544a57}
+#initialNoCallDialog .call-warning-monitor{padding:11px 13px;background:#fff5e7;border:1px solid #f3ddba;border-radius:9px;color:#795017;font-size:13px;font-weight:700}
+#initialNoCallDialog .call-warning-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end;margin-top:20px}
+#initialNoCallDialog .call-warning-actions button{white-space:normal}
+@media(max-width:500px){#initialNoCallDialog .call-warning-actions button{width:100%}}
+#initialDetailsDialog{width:min(500px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:26px;border:1px solid #eadce6;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #1a15234a;font-family:inherit}
+#initialDetailsDialog::backdrop{background:rgba(26,21,35,.58)}
+#initialDetailsDialog h3{font-size:22px;line-height:1.25;margin:10px 0 8px;letter-spacing:-.02em}
+#initialDetailsDialog p{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 15px}
+#initialDetailsDialog .details-saved{display:inline-flex;align-items:center;gap:6px;color:var(--good);background:var(--good-tint);padding:6px 10px;border-radius:7px;font-size:12px;font-weight:700}
+#initialDetailsDialog .details-field{padding:13px 0;border-top:1px solid var(--line)}
+#initialDetailsDialog [hidden]{display:none!important}
+#initialDetailsDialog .details-field>label:first-child{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+#initialDetailsDialog .details-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-top:10px;cursor:pointer}
+#initialDetailsDialog .details-check input{accent-color:var(--pink);width:17px;height:17px}
+#initialDetailsDialog .details-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+#initialDetailsDialog button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:500px){#initialDetailsDialog .details-actions button{width:100%}}
+
+</style>
 </head>
 <body>
 
@@ -1567,6 +1593,21 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="No voicemail option"><strong>No voicemail option</strong><small>Tried to call but couldn't leave a message</small></label>
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="No call made"><strong>No call made</strong><small>Explain why the call could not be made</small></label>
   </div>
+  <dialog id="initialNoCallDialog" aria-labelledby="initialNoCallTitle" aria-describedby="initialNoCallCopy">
+   <div class="call-warning-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></div>
+   <h3 id="initialNoCallTitle">Welcome calls are important</h3>
+   <div id="initialNoCallCopy"><p>We expect a welcome call to be attempted for every complaint, even if you have already emailed the customer. Sending an email is not a reason to skip the call.</p><p>Only select &ldquo;No call made&rdquo; if there is a genuine reason why you cannot call the customer. Please record that reason in the call notes.</p><p class="call-warning-monitor">Welcome call completion is monitored.</p></div>
+   <div class="call-warning-actions"><button type="button" class="btn-ghost" id="initialNoCallProceed">Continue without calling</button><button type="button" class="btn-sm" id="initialNoCallBack" autofocus>Go back and make the call</button></div>
+  </dialog>
+  <dialog id="initialDetailsDialog" aria-labelledby="initialDetailsTitle" aria-describedby="initialDetailsCopy">
+   <span class="details-saved">&#10003; Welcome call details saved</span>
+   <h3 id="initialDetailsTitle">A few final details</h3>
+   <p id="initialDetailsCopy">Complete the missing complaint details before starting the investigation.</p>
+   <div class="details-field" id="initialIntroducerWrap" hidden><label for="initialIntroducerSelect">Introducer <span class="req">*</span></label><select id="initialIntroducerSelect"><option value="">Select an introducer</option></select><p style="font-size:12px;margin:8px 0 0">Choose N/A if there is no introducer.</p></div>
+   <div class="details-field" id="initialDealershipWrap" hidden><label for="initialDealershipInput">Dealership Name <span class="req">*</span></label><input type="text" id="initialDealershipInput" maxlength="255" placeholder="Enter dealership name"><label class="details-check"><input type="checkbox" id="initialNoDealership"> No dealership (N/A)</label></div>
+   <div class="initial-error" id="initialDetailsError" role="alert" hidden></div>
+   <div class="details-actions"><button type="button" class="btn-ghost" id="initialDetailsBack">Back</button><button type="button" class="btn-sm" id="initialDetailsSave" disabled>Save &amp; Start Investigation</button></div>
+  </dialog>
   <label class="initial-notes-label" for="initialNotes">Call notes <span id="initialNotesRequired" style="color:#f90081" hidden>· Required</span></label><textarea id="initialNotes" class="initial-notes" maxlength="255" placeholder="Add any useful context about the call or contact attempt…"></textarea><span class="initial-count" id="initialNotesCount">0 / 255 characters · short-text Complaints Hub field</span>
   <label class="initial-confirm"><input type="checkbox" id="initialConfirmed"><span id="initialConfirmationText">I confirm I have accurately recorded the initial contact attempt and am ready to start investigating this complaint.</span></label>
   <div class="initial-error" id="initialError" role="alert" hidden></div>
@@ -5164,18 +5205,88 @@ function initInitialContact(){
   $('#initialNotesRequired').hidden=!needNotes;
   $('#initialNotesCount').textContent=notes.value.length+' / 255 characters · short-text Complaints Hub field';
   $('#initialConfirmationText').textContent=outcome==='Spoke to customer'?'I confirm the introduction call was completed and these details are accurate.':'I confirm the initial contact outcome is accurately recorded and I am ready to start investigating.';
-  btn.disabled=!outcome||!check.checked||(needNotes&&notes.value.trim().length<10);
+  btn.disabled=initialBusy||!outcome||!check.checked||(needNotes&&(!noCallAccepted||notes.value.trim().length<10));
  }
- document.querySelectorAll('input[name="initialOutcome"]').forEach(function(el){el.addEventListener('change',validate);});
- notes.addEventListener('input',validate);check.addEventListener('change',validate);
- btn.addEventListener('click',function(){
-  validate();if(btn.disabled)return;
-  err.hidden=true;btn.disabled=true;btn.textContent='Saving & starting…';
-  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:getToken(),action:'start_investigation',callOutcome:selected(),callNotes:notes.value.trim(),confirmed:check.checked})})
-   .then(function(r){return r.json();}).then(function(d){if(!d.ok)throw Error((d.errors||[])[0]||'Unable to start investigation.');PREFILL.statusName='Investigation';$('#homeStatus').textContent='Investigation';$('#postHomeTile').disabled=!canOpenPostResolution('Investigation');gotoActionsPage('home');showActionsSaveToast('Initial Customer Call recorded. Investigation started.');})
-   .catch(function(e){err.textContent=e.message;err.hidden=false;})
-   .finally(function(){btn.textContent='Start Investigation →';validate();});
+ var noCallDialog=$('#initialNoCallDialog'),noCallAccepted=false;
+ var noCallOption=document.querySelector('input[name="initialOutcome"][value="No call made"]');
+ function returnToCall(){
+  noCallAccepted=false;noCallOption.checked=false;check.checked=false;
+  if(noCallDialog.open)noCallDialog.close();
+  validate();
+  if(!callActions.hidden)callLink.focus();else noCallOption.focus();
+ }
+ $('#initialNoCallBack').addEventListener('click',returnToCall);
+ $('#initialNoCallProceed').addEventListener('click',function(){
+  noCallAccepted=true;noCallDialog.close();validate();notes.focus();
  });
+ noCallDialog.addEventListener('cancel',function(e){e.preventDefault();returnToCall();});
+ document.querySelectorAll('input[name="initialOutcome"]').forEach(function(el){
+  el.addEventListener('change',function(){
+   check.checked=false;noCallAccepted=false;validate();
+   if(selected()==='No call made'&&!noCallDialog.open)noCallDialog.showModal();
+  });
+ });
+ notes.addEventListener('input',validate);check.addEventListener('change',validate);
+ var initialBusy=false,detailsDialog=$('#initialDetailsDialog'),detailsError=$('#initialDetailsError'),detailsSave=$('#initialDetailsSave'),detailsBack=$('#initialDetailsBack');
+ var introSelect=$('#initialIntroducerSelect'),dealerInput=$('#initialDealershipInput'),noDealer=$('#initialNoDealership');
+ var missing={introducer:false,dealership:false},dealerDraft='';
+ function validateDetails(){
+  detailsSave.disabled=initialBusy||(missing.introducer&&!introSelect.value)||(missing.dealership&&!noDealer.checked&&!dealerInput.value.trim());
+  detailsBack.disabled=initialBusy;
+ }
+ function openDetails(data){
+  var priorIntro=introSelect.value;
+  missing=data.missing||{};
+  $('#initialIntroducerWrap').hidden=!missing.introducer;
+  $('#initialDealershipWrap').hidden=!missing.dealership;
+  introSelect.replaceChildren(new Option('Select an introducer',''));
+  (data.introducerOptions||[]).forEach(function(o){introSelect.add(new Option(o.label,o.id));});
+  if(priorIntro)introSelect.value=priorIntro;
+  detailsError.hidden=true;
+  if(!detailsDialog.open)detailsDialog.showModal();
+  validateDetails();
+  (missing.introducer?introSelect:dealerInput).focus();
+ }
+ function closeDetails(){if(initialBusy)return;detailsDialog.close();validate();btn.focus();}
+ detailsBack.addEventListener('click',closeDetails);
+ detailsDialog.addEventListener('cancel',function(e){e.preventDefault();closeDetails();});
+ introSelect.addEventListener('change',validateDetails);
+ dealerInput.addEventListener('input',validateDetails);
+ noDealer.addEventListener('change',function(){
+  if(noDealer.checked){dealerDraft=dealerInput.value;dealerInput.value='N/A';}else{dealerInput.value=dealerDraft;}
+  dealerInput.disabled=noDealer.checked;validateDetails();
+ });
+ async function submitInitial(details){
+  if(initialBusy)return;
+  initialBusy=true;validate();validateDetails();err.hidden=true;detailsError.hidden=true;
+  var lockedInputs=[...document.querySelectorAll('input[name="initialOutcome"]'),notes,check,introSelect,dealerInput,noDealer];
+  var inputStates=lockedInputs.map(function(el){return el.disabled;});lockedInputs.forEach(function(el){el.disabled=true;});
+  btn.textContent='Saving & starting…';detailsSave.textContent='Saving…';
+  try{
+   var payload={token:getToken(),action:'start_investigation',callOutcome:selected(),callNotes:notes.value.trim(),confirmed:check.checked};
+   if(details)payload.requiredDetails=details;
+   var response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   var d=await response.json();
+   if(!d.ok)throw Error((d.errors||[])[0]||'Unable to start investigation.');
+   if(d.recordedAt){PREFILL.initialCall={outcome:payload.callOutcome,notes:payload.callNotes};if(PREFILL.overview)PREFILL.overview.initialCallDate=d.recordedAt;}
+   if(d.requiresDetails){openDetails(d);return;}
+   if(d.statusName!=='Investigation')throw Error('Jira did not confirm the Investigation status. Please refresh.');
+   if(detailsDialog.open)detailsDialog.close();
+   if(typeof d.introducerName==='string'){PREFILL.introducerName=d.introducerName;$('#homeIntroducer').textContent=d.introducerName;}
+   if(typeof d.dealershipName==='string'){PREFILL.dealershipName=d.dealershipName;$('#homeDealership').textContent=d.dealershipName;if(dealerEligible())dealerRefresh();}
+   PREFILL.statusName='Investigation';$('#homeStatus').textContent='Investigation';$('#postHomeTile').disabled=!canOpenPostResolution('Investigation');gotoActionsPage('home');showActionsSaveToast('Initial Customer Call recorded. Investigation started.');
+  }catch(e){var target=detailsDialog.open?detailsError:err;target.textContent=e.message;target.hidden=false;}
+  finally{lockedInputs.forEach(function(el,i){el.disabled=inputStates[i];});initialBusy=false;btn.textContent='Start Investigation →';detailsSave.textContent='Save & Start Investigation';validate();validateDetails();}
+ }
+ btn.addEventListener('click',function(){validate();if(!btn.disabled)submitInitial();});
+ detailsSave.addEventListener('click',function(){validateDetails();if(!detailsSave.disabled)submitInitial({introducerId:introSelect.value,dealershipName:dealerInput.value.trim(),noDealership:noDealer.checked});});
+ // Restore the saved call on refresh, while requiring the handler to confirm it again.
+ var savedCall=p.initialCall||{};
+ if(p.statusName==='Assigned'&&p.overview?.initialCallDate&&savedCall.outcome){
+  var savedRadio=Array.from(document.querySelectorAll('input[name="initialOutcome"]')).find(function(el){return el.value===savedCall.outcome;});
+  if(savedRadio){savedRadio.checked=true;notes.value=savedCall.notes||'';noCallAccepted=savedCall.outcome==='No call made';}
+ }
+
  validate();
 }
 
