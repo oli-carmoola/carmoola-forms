@@ -1370,6 +1370,18 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
 #initialDetailsDialog button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:500px){#initialDetailsDialog .details-actions button{width:100%}}
 
+
+#lettersResetDialog{width:min(480px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:25px;border:1px solid #eadce6;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 85px #14081950}
+#lettersResetDialog::backdrop{background:rgba(26,21,35,.58)}
+#lettersResetDialog h3{font-size:22px;line-height:1.25;margin:9px 0}
+#lettersResetDialog p{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 14px}
+#lettersResetDialog .reset-warning{font-size:13px;line-height:1.5;background:#fff5e7;border:1px solid #f3ddba;color:#795017;border-radius:10px;padding:12px}
+#lettersResetDialog .reset-check{display:flex;align-items:flex-start;gap:9px;font-size:13px;font-weight:600;margin:16px 0;cursor:pointer}
+#lettersResetDialog .reset-check input{accent-color:var(--pink);flex:none;width:17px;height:17px;margin-top:2px}
+#lettersResetDialog .reset-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:19px}
+#lettersResetDialog .reset-error{color:var(--err);font-size:12px;margin:10px 0 0}
+#lettersResetDialog button:disabled,#lettersResetGeneration:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:500px){#lettersResetDialog .reset-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -1859,7 +1871,7 @@ Consider the appropriate resolution</textarea></label>
     <div class="letters-actions"><button type="button" id="lettersGenerate" class="letters-btn primary">Generate letter</button></div>
   </div>
   <div class="letters-card" id="lettersHoldingBlockedCard" hidden><div class="letters-existing-top"><div class="letters-document-icon" aria-hidden="true">⏳</div><div><h3 id="lettersHoldingBlockedTitle">Eight-week holding letter unavailable</h3><p class="letters-muted" id="lettersHoldingBlockedReason"></p></div></div></div>
-  <div class="letters-card letters-working" id="lettersWaitingCard" hidden><div class="letters-existing-top"><span class="letters-working-spinner" aria-hidden="true"></span><div><h3>Draft generation requested</h3><p class="letters-muted">The Zap is creating the document in Google Drive. Refresh once it has finished.</p></div></div><div class="letters-actions"><button type="button" id="lettersWaitingRefresh" class="letters-btn">↻ Check for document</button></div></div>
+  <div class="letters-card letters-working" id="lettersWaitingCard" hidden><div class="letters-existing-top"><span class="letters-working-spinner" aria-hidden="true"></span><div><h3>Draft generation requested</h3><p class="letters-muted">The Zap is creating the document in Google Drive. Refresh once it has finished.</p></div></div><div class="letters-actions"><button type="button" id="lettersResetGeneration" class="letters-btn quiet">↶ Reset generation</button><button type="button" id="lettersWaitingRefresh" class="letters-btn">↻ Check for document</button></div></div>
   <div id="lettersGenerateMessage" class="letters-message" role="status" aria-live="polite"></div>
   <div class="letters-card" id="lettersSendCard" hidden>
     <div class="letters-summary"><div><span class="letters-eyebrow">FINAL STEP</span><h3>Send to customer</h3><p class="letters-muted">Review and approve the latest Google Doc before sending.</p></div><span class="letters-status" id="lettersSendStatus">Ready for review</span></div>
@@ -1870,6 +1882,16 @@ Consider the appropriate resolution</textarea></label>
   <div class="letters-card letters-finished" id="lettersSentCard" hidden><div class="letters-existing-top"><span class="letters-complete-icon">✓</span><div><h3>Letter sent</h3><p class="letters-muted" id="lettersSentDescription">This letter has been marked as sent in Complaints Hub.</p></div></div></div>
   <div class="letters-card letters-working" id="lettersSendingCard" hidden><h3>Sending requested</h3><p class="letters-muted">The delivery request is recorded. Check Zendesk and refresh the status; do not send it again.</p><div class="letters-actions"><button type="button" id="lettersSendingRefresh" class="letters-btn">↻ Refresh status</button></div></div>
  </div>
+ <dialog id="lettersResetDialog" aria-labelledby="lettersResetTitle" aria-describedby="lettersResetCopy">
+   <span class="letters-eyebrow">MANAGEMENT ACTION</span>
+   <h3 id="lettersResetTitle">Reset letter generation?</h3>
+   <p id="lettersResetCopy">This clears the outstanding generation request in Jira so you can generate the letter again. It does not cancel a Zap or delete a Google Doc.</p>
+   <div class="reset-warning">Only reset a failed or stopped Zap. Check the complaint folder first to avoid creating a duplicate letter. Generation can be reset five minutes after the original request.</div>
+   <label class="reset-check"><input type="checkbox" id="lettersResetChecked"> <span>I have checked Zapier, confirmed the original run has stopped and verified that no draft has been created.</span></label>
+   <div class="passcode-wrap"><label for="lettersResetPasscode">Management passcode</label><input type="password" id="lettersResetPasscode" autocomplete="off" placeholder="Enter management passcode"></div>
+   <p id="lettersResetError" role="alert" class="reset-error" hidden></p>
+   <div class="reset-actions"><button type="button" id="lettersResetCancel" class="letters-btn">Cancel</button><button type="button" id="lettersResetConfirm" class="letters-btn primary" disabled>Reset generation</button></div>
+ </dialog>
  <div class="letters-modal" id="lettersPreviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="lettersModalTitle"><div class="letters-modal-panel"><div class="letters-modal-head"><div><h3 id="lettersModalTitle">Letter preview</h3><p class="letters-muted">Preview only — use Google Docs to make changes.</p></div><div class="letters-row"><a id="lettersModalEdit" target="_blank" rel="noopener noreferrer" class="letters-btn">Edit in Google Docs ↗</a><button type="button" id="lettersModalClose" class="letters-modal-close" aria-label="Close preview">✕</button></div></div><iframe title="Google Docs letter preview" id="lettersModalFrame" class="letters-modal-frame" referrerpolicy="no-referrer"></iframe><div class="letters-modal-foot">If Google blocks the embedded preview, select Edit in Google Docs above to view the document.</div></div></div>
 </section>
 
@@ -5478,6 +5500,8 @@ function lettersRender(){
  $('#lettersPrepareCard').hidden=!!doc||sent||pending||generating||holdingBlocked;
  $('#lettersHoldingBlockedCard').hidden=!holdingBlocked;
  $('#lettersWaitingCard').hidden=!!doc||sent||pending||!generating;
+ $('#lettersResetGeneration').disabled=LETTERS_BUSY||!!doc||sent||pending;
+ $('#lettersResetGeneration').hidden=PREFILL?.statusName==='Complaint Closed';
  $('#lettersSentCard').hidden=!sent;
  $('#lettersSendingCard').hidden=!pending||sent;
  $('#lettersSendCard').hidden=!doc||sent||pending;
@@ -5499,8 +5523,48 @@ async function lettersCall(action,data){
 }
 async function lettersRefresh(){
  if(LETTERS_BUSY)return;
- try{var result=await lettersCall('letters_status');LETTERS_STATE=result.letters;if(lettersSelectedDoc())LETTERS_GENERATING=false;lettersRender();}
+ try{var result=await lettersCall('letters_status');LETTERS_STATE=result.letters;LETTERS_GENERATING=false;lettersRender();}
  catch(e){$('#lettersGenerateMessage').textContent=e.message;}
+}
+var LETTERS_RESET_REQUEST=null;
+function lettersResetControls(){
+ $('#lettersResetConfirm').disabled=LETTERS_BUSY||!$('#lettersResetChecked').checked||!$('#lettersResetPasscode').value;
+ $('#lettersResetCancel').disabled=LETTERS_BUSY;
+}
+async function lettersOpenReset(){
+ if(LETTERS_BUSY||lettersSelectedDoc()||lettersSelectedSent()||lettersPending())return;
+ var view=LETTERS_VIEW;
+ LETTERS_BUSY=true;lettersRender();
+ try{
+   var fresh=await lettersCall('letters_status');LETTERS_STATE=fresh.letters;
+   if(LETTERS_VIEW!==view)return;
+   var generation=view==='holding'?LETTERS_STATE.holdingGeneration:LETTERS_STATE.finalGeneration;
+   LETTERS_GENERATING=false;
+   if(lettersSelectedDoc()||lettersSelectedSent()||lettersPending()||!generation?.state)return;
+   var requested=Date.parse(generation.requestedAt||'');
+   if(!Number.isFinite(requested)||Date.now()-requested<300000){$('#lettersGenerateMessage').textContent='Generation can only be reset five minutes after the original request. Check Zapier and the complaint folder first.';return;}
+   LETTERS_RESET_REQUEST={letterType:lettersSelectedType(),expectedRequestedAt:generation.requestedAt};
+   $('#lettersResetChecked').checked=false;$('#lettersResetPasscode').value='';$('#lettersResetError').hidden=true;
+   $('#lettersResetDialog').showModal();$('#lettersResetCancel').focus();
+ }catch(e){$('#lettersGenerateMessage').textContent=e.message;}
+ finally{LETTERS_BUSY=false;lettersRender();lettersResetControls();}
+}
+function lettersCloseReset(){
+ if(LETTERS_BUSY)return;
+ $('#lettersResetDialog').close();$('#lettersResetPasscode').value='';LETTERS_RESET_REQUEST=null;
+}
+async function lettersResetGeneration(){
+ if(LETTERS_BUSY||!LETTERS_RESET_REQUEST||!$('#lettersResetChecked').checked||!$('#lettersResetPasscode').value)return;
+ var request=LETTERS_RESET_REQUEST,passcode=$('#lettersResetPasscode').value;
+ LETTERS_BUSY=true;$('#lettersResetError').hidden=true;lettersResetControls();lettersRender();
+ $('#lettersResetConfirm').textContent='Resetting…';
+ try{
+   var d=await lettersCall('letters_reset_generation',Object.assign({},request,{confirmed:true,checkedZapAndFolder:true,resetPasscode:passcode}));
+   if(request.letterType==='holding')LETTERS_STATE.holdingGeneration=null;else LETTERS_STATE.finalGeneration=null;
+   LETTERS_GENERATING=false;$('#lettersResetDialog').close();LETTERS_RESET_REQUEST=null;$('#lettersResetPasscode').value='';
+   $('#lettersGenerateMessage').textContent=d.message;
+ }catch(e){$('#lettersResetError').textContent=e.message;$('#lettersResetError').hidden=false;$('#lettersResetPasscode').value='';}
+ finally{LETTERS_BUSY=false;$('#lettersResetConfirm').textContent='Reset generation';lettersRender();lettersResetControls();}
 }
 async function lettersGenerate(){
  if(LETTERS_BUSY||LETTERS_GENERATING||lettersGenerationPending()||lettersSelectedDoc()||lettersSelectedSent()||lettersPending())return;
@@ -5532,7 +5596,7 @@ function lettersOpenModal(){
 }
 function lettersCloseModal(){$('#lettersPreviewModal').hidden=true;$('#lettersModalFrame').removeAttribute('src');document.body.style.overflow='';}
 function lettersChoose(view){
- if(LETTERS_VIEW===view)return;LETTERS_VIEW=view;LETTERS_GENERATING=false;
+ if(LETTERS_BUSY||LETTERS_VIEW===view)return;LETTERS_VIEW=view;LETTERS_GENERATING=false;
  if(view==='four')fourLoad();
  $('#lettersReviewed').checked=false;$('#lettersGenerateMessage').textContent='';$('#lettersSendMessage').textContent='';LETTERS_SENDING=false;lettersRender();
 }
@@ -5547,6 +5611,12 @@ function lettersInit(){
  $('#lettersReviewed').addEventListener('change',lettersRender);
  $('#lettersRefresh').addEventListener('click',function(){LETTERS_SENDING=false;lettersRefresh();});
  $('#lettersWaitingRefresh').addEventListener('click',lettersRefresh);
+ $('#lettersResetGeneration').addEventListener('click',lettersOpenReset);
+ $('#lettersResetChecked').addEventListener('change',lettersResetControls);
+ $('#lettersResetPasscode').addEventListener('input',lettersResetControls);
+ $('#lettersResetCancel').addEventListener('click',lettersCloseReset);
+ $('#lettersResetConfirm').addEventListener('click',lettersResetGeneration);
+ $('#lettersResetDialog').addEventListener('cancel',function(e){e.preventDefault();lettersCloseReset();});
  $('#lettersSendingRefresh').addEventListener('click',function(){LETTERS_SENDING=false;lettersRefresh();});
  $('#lettersGenerate').addEventListener('click',lettersGenerate);$('#lettersSend').addEventListener('click',lettersSend);
  $('#lettersOpenPreview').addEventListener('click',lettersOpenModal);
