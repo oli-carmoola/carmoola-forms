@@ -823,7 +823,7 @@ textarea.letters-field{min-height:85px;resize:vertical}
 .letters-wrap{max-width:940px}.letters-top{margin-bottom:18px}.letters-switch{display:flex;gap:8px;margin:0 0 18px}.letters-switch-btn{background:#fff;border:1px solid #e8dce5;color:#59475a;border-radius:11px;padding:12px 16px;font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}.letters-switch-btn.active{color:#a30861;background:#fff4f9;border-color:#edb7d1}.letters-switch-tag{display:inline-block;margin-left:7px;color:#8c7a89;font-size:11px;font-weight:600}.letters-switch-btn.active .letters-switch-tag{color:#a30861}.letters-document-card{padding:26px}.letters-existing-top{display:flex;align-items:center;gap:15px}.letters-existing-meta{flex:1;min-width:0}.letters-existing-meta h3{font-size:19px;margin:3px 0 5px}.letters-document-icon{width:54px;height:62px;display:grid;place-items:center;border-radius:10px;background:#fff0f7;color:#b40a69;font-size:28px;flex:none}.letters-eyebrow{display:block;color:#a11966;font-size:10px;letter-spacing:.12em;font-weight:800;margin-bottom:6px}.letters-state-pill{background:#f6f1f5;color:#665268;font-size:11px;font-weight:750;padding:7px 10px;border-radius:30px;white-space:nowrap}.letters-document-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.letters-btn.quiet{color:#6e5b6b;background:#fff}.letters-complete-icon{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8f7ef;color:#177b4e;font-size:23px}.letters-finished{background:#fafffc}.letters-working-spinner{border-radius:50%;width:30px;height:30px;border:3px solid #f8dce9;border-top-color:#cf1773;flex:none;animation:lettersSpin 1s linear infinite}@keyframes lettersSpin{to{transform:rotate(360deg)}}.letters-modal[hidden]{display:none!important}.letters-modal{position:fixed;inset:0;z-index:12000;background:rgba(20,9,25,.72);display:flex;align-items:center;justify-content:center;padding:22px}.letters-modal-panel{background:#fff;border-radius:18px;width:min(1250px,98vw);height:min(92vh,1040px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 85px #14081950}.letters-modal-head{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #eee4eb}.letters-modal-head h3{font-size:19px;margin:0 0 4px}.letters-modal-frame{width:100%;flex:1;border:0;background:#f4f1f4;min-height:200px}.letters-modal-foot{padding:9px 18px;font-size:11px;color:#746475;border-top:1px solid #eee4eb}.letters-modal-close{border:0;border-radius:9px;background:#f3edf2;color:#583d51;padding:10px 13px;cursor:pointer;font-size:16px}.letters-card[hidden]{display:none!important}@media(max-width:700px){.letters-switch{flex-direction:column}.letters-modal{padding:8px}.letters-modal-panel{height:95vh}.letters-modal-head{padding:12px;align-items:flex-start}.letters-existing-top{align-items:flex-start}.letters-state-pill{font-size:10px}.letters-document-actions .letters-btn{justify-content:center}.letters-modal-head .letters-row{gap:5px}}
 
 /* Start Investigation: exempt complaints share the existing gated workspace. */
-#initialExemptSummary[hidden],#initialCallCard[hidden],#initialOutcomeFields[hidden],#initialCallNotesFields[hidden],#initialDetailsSaved[hidden]{display:none!important}
+#initialExemptSummary[hidden],#initialExemptSummary .initial-narrative-card[hidden],#initialCallCard[hidden],#initialOutcomeFields[hidden],#initialCallNotesFields[hidden],#initialDetailsSaved[hidden]{display:none!important}
 .initial-exempt-notice{display:flex;align-items:flex-start;gap:12px;background:#F1F9F5;border:1px solid #C8E7D7;border-radius:12px;padding:15px 18px;margin-bottom:16px;color:#206749;font-size:13px;line-height:1.55}
 .initial-exempt-notice>span{font-size:16px;font-weight:800}.initial-exempt-notice strong{display:block;font-size:14px;margin-bottom:3px}
 #actionsInitial .initial-narrative{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;color:var(--ink);padding:12px 0 0 47px}
@@ -1607,8 +1607,9 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
   </div>
   <div id="initialExemptSummary" hidden>
    <div class="initial-exempt-notice"><span aria-hidden="true">&#10003;</span><div><strong>Initial customer call not required</strong><div id="initialExemptionReason"></div></div></div>
-   <div class="initial-card initial-narrative-card"><div class="initial-card-step"><span>01</span><h3>Customer issue description</h3></div><div class="initial-narrative" id="initialExemptIssue"></div></div>
-   <div class="initial-card initial-narrative-card"><div class="initial-card-step"><span>02</span><h3>Customer ideal outcome</h3></div><div class="initial-narrative" id="initialExemptOutcome"></div></div>
+   <div class="initial-card initial-narrative-card" id="initialExemptIssueCard" hidden><div class="initial-card-step"><span>01</span><h3>Customer issue description</h3></div><div class="initial-narrative" id="initialExemptIssue"></div></div>
+   <div class="initial-card initial-narrative-card" id="initialExemptOutcomeCard" hidden><div class="initial-card-step"><span id="initialExemptOutcomeNumber">02</span><h3>Customer ideal outcome</h3></div><div class="initial-narrative" id="initialExemptOutcome"></div></div>
+   <div class="initial-card initial-narrative-card" id="initialExemptDescriptionCard" hidden><div class="initial-card-step"><span>01</span><h3>Description</h3></div><div class="initial-narrative" id="initialExemptDescription"></div></div>
   </div>
   <div class="initial-card"><div id="initialOutcomeFields"><div class="initial-card-step"><span>02</span><h3>Record the outcome</h3></div><p>Choose what happened when you tried to contact the customer.</p><div class="initial-grid" role="radiogroup" aria-label="Call outcome">
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="Spoke to customer"><strong>Spoke to customer</strong><small>Introduction call completed</small></label>
@@ -5205,8 +5206,16 @@ function initInitialContact(){
  $('#initialCallCard').hidden=exempt;$('#initialOutcomeFields').hidden=exempt;$('#initialCallNotesFields').hidden=exempt;
  $('#initialExemptSummary').hidden=!exempt;$('#initialDetailsSaved').hidden=exempt;
  $('#initialExemptionReason').textContent=(eligibility.reasons||[]).map(function(reason){return reason==='Claims Management Company'?'Complaint submitted through a claims management company.':'Complaint type: Commission Disclosure.';}).join(' ');
- $('#initialExemptIssue').textContent=String(p.overview?.customerIssueText||'').trim()||'No customer issue has been recorded yet.';
- $('#initialExemptOutcome').textContent=String(p.overview?.customerIdealOutcomeText||'').trim()||'No ideal outcome has been recorded yet.';
+ var issueText=String(p.overview?.customerIssueText||'').trim();
+ var outcomeText=String(p.overview?.customerIdealOutcomeText||'').trim();
+ var descriptionText=String(p.overview?.descriptionText||'').trim();
+ $('#initialExemptIssueCard').hidden=!issueText;
+ $('#initialExemptIssue').textContent=issueText;
+ $('#initialExemptOutcomeCard').hidden=!outcomeText;
+ $('#initialExemptOutcome').textContent=outcomeText;
+ $('#initialExemptOutcomeNumber').textContent=issueText?'02':'01';
+ $('#initialExemptDescriptionCard').hidden=!!(issueText||outcomeText);
+ $('#initialExemptDescription').textContent=descriptionText||'No description has been recorded yet.';
  $('#initialFooterCopy').textContent=exempt?'Starting the investigation will unlock the other complaint workspaces.':'Saved to Complaints Hub before the complaint moves to Investigation.';
  if(eligibilityError&&p.statusName==='Assigned'){$('#initialError').textContent=eligibilityError;$('#initialError').hidden=false;}
  var first=String(p.customerName||'').trim().split(/\s+/)[0]||'the customer';
