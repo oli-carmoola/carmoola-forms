@@ -822,6 +822,12 @@ textarea.letters-field{min-height:85px;resize:vertical}
 /* Letters & Responses: single-document, progressive-disclosure layout */
 .letters-wrap{max-width:940px}.letters-top{margin-bottom:18px}.letters-switch{display:flex;gap:8px;margin:0 0 18px}.letters-switch-btn{background:#fff;border:1px solid #e8dce5;color:#59475a;border-radius:11px;padding:12px 16px;font-family:inherit;font-size:13px;font-weight:750;cursor:pointer}.letters-switch-btn.active{color:#a30861;background:#fff4f9;border-color:#edb7d1}.letters-switch-tag{display:inline-block;margin-left:7px;color:#8c7a89;font-size:11px;font-weight:600}.letters-switch-btn.active .letters-switch-tag{color:#a30861}.letters-document-card{padding:26px}.letters-existing-top{display:flex;align-items:center;gap:15px}.letters-existing-meta{flex:1;min-width:0}.letters-existing-meta h3{font-size:19px;margin:3px 0 5px}.letters-document-icon{width:54px;height:62px;display:grid;place-items:center;border-radius:10px;background:#fff0f7;color:#b40a69;font-size:28px;flex:none}.letters-eyebrow{display:block;color:#a11966;font-size:10px;letter-spacing:.12em;font-weight:800;margin-bottom:6px}.letters-state-pill{background:#f6f1f5;color:#665268;font-size:11px;font-weight:750;padding:7px 10px;border-radius:30px;white-space:nowrap}.letters-document-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.letters-btn.quiet{color:#6e5b6b;background:#fff}.letters-complete-icon{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8f7ef;color:#177b4e;font-size:23px}.letters-finished{background:#fafffc}.letters-working-spinner{border-radius:50%;width:30px;height:30px;border:3px solid #f8dce9;border-top-color:#cf1773;flex:none;animation:lettersSpin 1s linear infinite}@keyframes lettersSpin{to{transform:rotate(360deg)}}.letters-modal[hidden]{display:none!important}.letters-modal{position:fixed;inset:0;z-index:12000;background:rgba(20,9,25,.72);display:flex;align-items:center;justify-content:center;padding:22px}.letters-modal-panel{background:#fff;border-radius:18px;width:min(1250px,98vw);height:min(92vh,1040px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 85px #14081950}.letters-modal-head{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #eee4eb}.letters-modal-head h3{font-size:19px;margin:0 0 4px}.letters-modal-frame{width:100%;flex:1;border:0;background:#f4f1f4;min-height:200px}.letters-modal-foot{padding:9px 18px;font-size:11px;color:#746475;border-top:1px solid #eee4eb}.letters-modal-close{border:0;border-radius:9px;background:#f3edf2;color:#583d51;padding:10px 13px;cursor:pointer;font-size:16px}.letters-card[hidden]{display:none!important}@media(max-width:700px){.letters-switch{flex-direction:column}.letters-modal{padding:8px}.letters-modal-panel{height:95vh}.letters-modal-head{padding:12px;align-items:flex-start}.letters-existing-top{align-items:flex-start}.letters-state-pill{font-size:10px}.letters-document-actions .letters-btn{justify-content:center}.letters-modal-head .letters-row{gap:5px}}
 
+/* Start Investigation: exempt complaints share the existing gated workspace. */
+#initialExemptSummary[hidden],#initialCallCard[hidden],#initialOutcomeFields[hidden],#initialCallNotesFields[hidden],#initialDetailsSaved[hidden]{display:none!important}
+.initial-exempt-notice{display:flex;align-items:flex-start;gap:12px;background:#F1F9F5;border:1px solid #C8E7D7;border-radius:12px;padding:15px 18px;margin-bottom:16px;color:#206749;font-size:13px;line-height:1.55}
+.initial-exempt-notice>span{font-size:16px;font-weight:800}.initial-exempt-notice strong{display:block;font-size:14px;margin-bottom:3px}
+#actionsInitial .initial-narrative{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;color:var(--ink);padding:12px 0 0 47px}
+@media(max-width:710px){#actionsInitial .initial-narrative{padding-left:0}}
 /* Initial Customer Call: first-class Complaints Hub workspace and mandatory gate */
 #railInitialCall[hidden]{display:none!important}
 #workspaceRail.rail-is-gated .rail-links .rail-link:disabled{opacity:.48;cursor:not-allowed;pointer-events:none}
@@ -854,14 +860,14 @@ textarea.letters-field{min-height:85px;resize:vertical}
 #actionsInitial .initial-card-step{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 #actionsInitial .initial-card-step>span{display:grid;place-items:center;border-radius:10px;background:#fcebf5;color:#b70c67;width:35px;height:35px;flex:none;font-size:12px;font-weight:850}
 #actionsInitial .initial-card-step h3{margin:0;font-size:17px;letter-spacing:-.02em}
-#actionsInitial .initial-card>p{padding-left:47px;margin-bottom:17px}
+#actionsInitial .initial-card>p,#actionsInitial #initialOutcomeFields>p{padding-left:47px;margin-bottom:17px}
 #actionsInitial .initial-call-actions,#actionsInitial .initial-callout,#actionsInitial .initial-script{margin-left:47px}
 #actionsInitial .initial-callout{background:#fcf7fa;border-color:#f0e1ea}
 #actionsInitial .initial-choice{background:#fff}
 #actionsInitial .initial-choice:hover{border-color:#ed98c6;background:#fffafd}
 #actionsInitial .initial-footer{border-top:1px solid #f2eaf0;margin-top:17px;padding-top:17px}
 #actionsInitial .initial-footer .btn{border-radius:10px}
-@media(max-width:710px){#actionsInitial .initial-page-head{flex-direction:column;gap:10px}#actionsInitial .initial-page-head h2{font-size:27px}#actionsInitial .initial-case-strip{grid-template-columns:1fr 1fr}#actionsInitial .initial-case-strip>div:nth-child(2){border:0}#actionsInitial .initial-case-strip>div:nth-child(3){border-top:1px solid #f0e7ee;margin-top:12px;padding-top:13px}#actionsInitial .initial-case-strip>div:last-child{grid-column:auto;border-top:1px solid #f0e7ee;padding-top:13px;margin-top:12px}#actionsInitial .initial-card{padding:20px}#actionsInitial .initial-card>p{padding-left:0}#actionsInitial .initial-call-actions,#actionsInitial .initial-callout,#actionsInitial .initial-script{margin-left:0}}
+@media(max-width:710px){#actionsInitial .initial-page-head{flex-direction:column;gap:10px}#actionsInitial .initial-page-head h2{font-size:27px}#actionsInitial .initial-case-strip{grid-template-columns:1fr 1fr}#actionsInitial .initial-case-strip>div:nth-child(2){border:0}#actionsInitial .initial-case-strip>div:nth-child(3){border-top:1px solid #f0e7ee;margin-top:12px;padding-top:13px}#actionsInitial .initial-case-strip>div:last-child{grid-column:auto;border-top:1px solid #f0e7ee;padding-top:13px;margin-top:12px}#actionsInitial .initial-card{padding:20px}#actionsInitial .initial-card>p,#actionsInitial #initialOutcomeFields>p{padding-left:0}#actionsInitial .initial-call-actions,#actionsInitial .initial-callout,#actionsInitial .initial-script{margin-left:0}}
 
 
 /* Sidebar refinement: wider workspace navigation and unobtrusive scrolling. */
@@ -1454,7 +1460,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
   <div class="rail-case"><span>WORKING ON</span><strong id="railCaseRef">Complaint</strong><small id="railCustomer">Customer</small><button type="button" class="rail-switch" id="railSwitchComplaint"><span aria-hidden="true">⇄</span> Switch complaint</button></div>
   <nav class="rail-links" aria-label="Complaint sections">
     <button type="button" class="rail-link rail-initial-link" data-rail="preassignment" id="railPreassignment" hidden><span class="rail-icon">◈</span><span id="railPreassignmentLabel">Complaint Triage</span></button>
-    <button type="button" class="rail-link rail-initial-link" data-rail="initial" id="railInitialCall"><span class="rail-icon">☎</span><span>Initial Customer Call</span></button>
+    <button type="button" class="rail-link rail-initial-link" data-rail="initial" id="railInitialCall"><span class="rail-icon" id="railInitialIcon">☎</span><span id="railInitialLabel">Initial Customer Call</span></button>
     <button type="button" class="rail-link" data-rail="home"><span class="rail-icon">⌂</span><span>Overview</span></button>
     <div class="rail-group">WORKSPACES</div>
     <button type="button" class="rail-link" data-rail="running"><span class="rail-icon">▤</span><span>Running Costs</span></button>
@@ -1544,7 +1550,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
    <div><span>Complaint type</span><strong id="preType">—</strong></div>
    <div><span>Received</span><strong id="preReceived">—</strong></div>
   </div>
-  <div class="initial-flow-head" aria-label="Complaint workflow"><span class="initial-flow-active"><span class="initial-flow-number">1</span> <span id="preFlowCurrent">Triage</span></span><span class="initial-flow-arrow" aria-hidden="true">→</span><span class="initial-flow-upcoming"><span class="initial-flow-number">2</span> Assigned / initial call</span></div>
+  <div class="initial-flow-head" aria-label="Complaint workflow"><span class="initial-flow-active"><span class="initial-flow-number">1</span> <span id="preFlowCurrent">Triage</span></span><span class="initial-flow-arrow" aria-hidden="true">→</span><span class="initial-flow-upcoming"><span class="initial-flow-number">2</span> <span id="preFlowUpcoming">Assigned / initial call</span></span></div>
   <section class="initial-card" id="preTriageCard" hidden>
    <div class="initial-card-step"><span>01</span><h3>Triage details</h3></div>
    <p>Key dates and the recorded outcome for this stage.</p>
@@ -1569,7 +1575,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
 <section id="actionsInitial" class="actions-page" aria-label="Initial Customer Call" hidden>
  <div class="initial-wrap">
   <header class="initial-page-head">
-    <div><div class="initial-page-kicker">COMPLAINT <span id="initialCaseReference">—</span> <span class="initial-head-dot">·</span> <span id="initialCaseType">Complaint</span></div><h2>Initial Customer Call</h2><p>Introduce yourself, set expectations and record the outcome before starting the investigation.</p></div>
+    <div><div class="initial-page-kicker">COMPLAINT <span id="initialCaseReference">—</span> <span class="initial-head-dot">·</span> <span id="initialCaseType">Complaint</span></div><h2 id="initialPageTitle">Initial Customer Call</h2><p id="initialPageIntro">Introduce yourself, set expectations and record the outcome before starting the investigation.</p></div>
     <span class="initial-gate-chip"><span aria-hidden="true">●</span> Required step</span>
   </header>
   <div class="initial-case-strip" aria-label="Current complaint details">
@@ -1578,8 +1584,8 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
     <div><span>Status</span><strong>Assigned</strong></div>
     <div><span>Start Investigation Deadline</span><strong id="initialStartDeadline">—</strong><small id="initialStartDeadlineNote" class="initial-sla-note" hidden></small></div>
   </div>
-  <div class="initial-flow-head"><span class="initial-flow-active"><span class="initial-flow-number">1</span> Initial contact</span><span aria-hidden="true" class="initial-flow-arrow">→</span><span class="initial-flow-upcoming"><span class="initial-flow-number">2</span> Investigation</span></div>
-  <div class="initial-card"><div class="initial-card-step"><span>01</span><h3>Make the introduction call</h3></div><p>Call <strong id="initialCustomer">the customer</strong> to introduce yourself as their complaint handler. You can adapt the suggestions below to sound natural.</p>
+  <div class="initial-flow-head"><span class="initial-flow-active"><span class="initial-flow-number">1</span> <span id="initialFlowLabel">Initial contact</span></span><span aria-hidden="true" class="initial-flow-arrow">→</span><span class="initial-flow-upcoming"><span class="initial-flow-number">2</span> Investigation</span></div>
+  <div class="initial-card" id="initialCallCard"><div class="initial-card-step"><span>01</span><h3>Make the introduction call</h3></div><p>Call <strong id="initialCustomer">the customer</strong> to introduce yourself as their complaint handler. You can adapt the suggestions below to sound natural.</p>
    <div class="initial-call-actions" id="initialCallActions" hidden>
      <a class="initial-dial-button" id="initialDialCustomer" href="#" aria-label="Call customer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72l.57 3a2 2 0 0 1-.57 1.91L8.8 10.9a16 16 0 0 0 4.3 4.3l1.27-1.28a2 2 0 0 1 1.91-.57l3 .57A2 2 0 0 1 22 16.92Z"/></svg>Call customer</a>
      <a class="initial-call-help" href="https://chromewebstore.google.com/detail/talkdesk-click-to-call-ex/adjgicoimjhccdcjgepkmigomegpjplg?authuser=0&amp;pli=1" target="_blank" rel="noopener noreferrer" aria-label="How to enable Talkdesk click-to-call (opens Chrome Web Store)" title="Install the Talkdesk Click-to-Call Chrome extension to call through Talkdesk">i</a>
@@ -1599,7 +1605,12 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
     </div>
    </details>
   </div>
-  <div class="initial-card"><div class="initial-card-step"><span>02</span><h3>Record the outcome</h3></div><p>Choose what happened when you tried to contact the customer.</p><div class="initial-grid" role="radiogroup" aria-label="Call outcome">
+  <div id="initialExemptSummary" hidden>
+   <div class="initial-exempt-notice"><span aria-hidden="true">&#10003;</span><div><strong>Initial customer call not required</strong><div id="initialExemptionReason"></div></div></div>
+   <div class="initial-card initial-narrative-card"><div class="initial-card-step"><span>01</span><h3>Customer issue description</h3></div><div class="initial-narrative" id="initialExemptIssue"></div></div>
+   <div class="initial-card initial-narrative-card"><div class="initial-card-step"><span>02</span><h3>Customer ideal outcome</h3></div><div class="initial-narrative" id="initialExemptOutcome"></div></div>
+  </div>
+  <div class="initial-card"><div id="initialOutcomeFields"><div class="initial-card-step"><span>02</span><h3>Record the outcome</h3></div><p>Choose what happened when you tried to contact the customer.</p><div class="initial-grid" role="radiogroup" aria-label="Call outcome">
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="Spoke to customer"><strong>Spoke to customer</strong><small>Introduction call completed</small></label>
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="Voicemail left"><strong>Voicemail left</strong><small>Message left introducing yourself</small></label>
    <label class="initial-choice"><input type="radio" name="initialOutcome" value="No voicemail option"><strong>No voicemail option</strong><small>Tried to call but couldn't leave a message</small></label>
@@ -1611,8 +1622,9 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
    <div id="initialNoCallCopy"><p>We expect a welcome call to be attempted for every complaint, even if you have already emailed the customer. Sending an email is not a reason to skip the call.</p><p>Only select &ldquo;No call made&rdquo; if there is a genuine reason why you cannot call the customer. Please record that reason in the call notes.</p><p class="call-warning-monitor">Welcome call completion is monitored.</p></div>
    <div class="call-warning-actions"><button type="button" class="btn-ghost" id="initialNoCallProceed">Continue without calling</button><button type="button" class="btn-sm" id="initialNoCallBack" autofocus>Go back and make the call</button></div>
   </dialog>
+  </div>
   <dialog id="initialDetailsDialog" aria-labelledby="initialDetailsTitle" aria-describedby="initialDetailsCopy">
-   <span class="details-saved">&#10003; Welcome call details saved</span>
+   <span class="details-saved" id="initialDetailsSaved">&#10003; Welcome call details saved</span>
    <h3 id="initialDetailsTitle">A few final details</h3>
    <p id="initialDetailsCopy">Complete the missing complaint details before starting the investigation.</p>
    <div class="details-field" id="initialIntroducerWrap" hidden><label for="initialIntroducerSelect">Introducer <span class="req">*</span></label><select id="initialIntroducerSelect"><option value="">Select an introducer</option></select><p style="font-size:12px;margin:8px 0 0">Choose N/A if there is no introducer.</p></div>
@@ -1620,10 +1632,11 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
    <div class="initial-error" id="initialDetailsError" role="alert" hidden></div>
    <div class="details-actions"><button type="button" class="btn-ghost" id="initialDetailsBack">Back</button><button type="button" class="btn-sm" id="initialDetailsSave" disabled>Save &amp; Start Investigation</button></div>
   </dialog>
-  <label class="initial-notes-label" for="initialNotes">Call notes <span id="initialNotesRequired" style="color:#f90081" hidden>· Required</span></label><textarea id="initialNotes" class="initial-notes" maxlength="255" placeholder="Add any useful context about the call or contact attempt…"></textarea><span class="initial-count" id="initialNotesCount">0 / 255 characters · short-text Complaints Hub field</span>
+  <div id="initialCallNotesFields"><label class="initial-notes-label" for="initialNotes">Call notes <span id="initialNotesRequired" style="color:#f90081" hidden>· Required</span></label><textarea id="initialNotes" class="initial-notes" maxlength="255" placeholder="Add any useful context about the call or contact attempt…"></textarea><span class="initial-count" id="initialNotesCount">0 / 255 characters · short-text Complaints Hub field</span>
   <label class="initial-confirm"><input type="checkbox" id="initialConfirmed"><span id="initialConfirmationText">I confirm I have accurately recorded the initial contact attempt and am ready to start investigating this complaint.</span></label>
+  </div>
   <div class="initial-error" id="initialError" role="alert" hidden></div>
-  <div class="initial-footer"><small>Saved to Complaints Hub before the complaint moves to Investigation.</small><button type="button" class="btn" id="initialStart" disabled>Start Investigation →</button></div>
+  <div class="initial-footer"><small id="initialFooterCopy">Saved to Complaints Hub before the complaint moves to Investigation.</small><button type="button" class="btn" id="initialStart" disabled>Start Investigation →</button></div>
  </div></div>
 </section>
 <section id="actionsHome" class="actions-page active" aria-label="Complaint overview">
@@ -4418,11 +4431,12 @@ function renderPreassignment(){
  set('preHeading',String(p.statusName||'').toLowerCase()==='insufficient evidence'?'Insufficient Evidence':String(p.statusName||'').toLowerCase().includes('acknowledg')?'Acknowledgement Due':'Complaint Triage');
  set('preTypeHeader',p.complaintType||'Complaint');
  const stage=String(p.statusName||'').trim().toLowerCase();
+ set('preFlowUpcoming',p.initialCallEligibility?.required===false?'Assigned / start investigation':'Assigned / initial call');
  set('preFlowCurrent',stage==='triage'?'Triage':stage==='insufficient evidence'?'Evidence gathering':'Acknowledgement');
  set('preIntro',stage==='triage'?'Review the complaint and triage dates before it can move to the next stage.':stage==='insufficient evidence'?'Review the available information and request a DEKRA inspection where appropriate.':'Review the complaint details while the acknowledgement is due.');
  set('preDetailsStep',stage==='triage'?'02':'01');
  set('preDekraStep','02');
- set('preBottomNote',stage==='triage'?'DEKRA and other investigation workspaces are unavailable while this complaint is in Triage.':'The Initial Customer Call screen becomes available once the complaint reaches Assigned.');
+ set('preBottomNote',stage==='triage'?'DEKRA and other investigation workspaces are unavailable while this complaint is in Triage.':(p.initialCallEligibility?.required===false?'The Start Investigation screen becomes available once the complaint reaches Assigned.':'The Initial Customer Call screen becomes available once the complaint reaches Assigned.'));
  const isTriage=String(p.statusName||'').trim().toLowerCase()==='triage';
  document.getElementById('preTriageCard').hidden=!isTriage;
  set('preTriageStarted',o.triageStartedDate?formatDisplayDate(o.triageStartedDate):'Not recorded');
@@ -4451,7 +4465,7 @@ function deCanAccess(){var s=PREFILL.statusName;return ['Post-Resolution Tasks',
 function hubUpdateRail(page){
  var rail=$('#workspaceRail'),preGate=isPreassignmentStatus(PREFILL.statusName),shown=true,initialGate=PREFILL.statusName==='Assigned',terminalGate=isTerminalStatus(PREFILL.statusName);
  rail.hidden=!shown;$('#railMobileToggle').hidden=!shown;document.body.classList.toggle('actions-with-rail',shown);
- if(shown){$('#railCaseRef').textContent=PREFILL.issueKey||'Complaint';$('#railCustomer').textContent=PREFILL.customerName||'';$('#railStatus').textContent=initialGate?'Initial call required':(PREFILL.statusName||'Complaints Hub');}
+ if(shown){$('#railCaseRef').textContent=PREFILL.issueKey||'Complaint';$('#railCustomer').textContent=PREFILL.customerName||'';$('#railStatus').textContent=initialGate?(PREFILL.initialCallEligibility?.required===false?'Ready to start investigation':'Initial call required'):(PREFILL.statusName||'Complaints Hub');}
  updateClosedVehicleControls();
  $('#railDealershipEscalation').hidden=!deCanAccess()||terminalGate||preGate||initialGate;
  $('#deHomeTile').hidden=!deCanAccess();
@@ -4460,6 +4474,7 @@ function hubUpdateRail(page){
  var suspenseAvailable=Number.isFinite(suspenseCount)&&suspenseCount>0;
  $('#railSuspensePayments').hidden=!suspenseAvailable;
  var initialLink=$('#railInitialCall');initialLink.hidden=!initialGate;
+ var exempt=PREFILL.initialCallEligibility?.required===false;$('#railInitialLabel').textContent=exempt?'Start Investigation':'Initial Customer Call';$('#railInitialIcon').textContent=exempt?'→':'☎';
  var preLink=$('#railPreassignment');preLink.hidden=!preGate;
  if(preGate)$('#railPreassignmentLabel').textContent=PREFILL.statusName||'Complaint Triage';
  rail.classList.toggle('rail-is-gated',initialGate||preGate||terminalGate);
@@ -4715,7 +4730,7 @@ function overviewRender(){
   {label:'Assigned',date:o.complaintAssignedDate,done:!!plain(o.complaintAssignedDate),fallback:'Assigned'}
  ];
  var initialCallDone=!!plain(o.initialCallDate)||!!plain(intro.outcome);
- if(!out&&(initialCallDone||plain(p.statusName).toLowerCase()==='assigned')){
+ if(!out&&(initialCallDone||(p.initialCallEligibility?.required!==false&&plain(p.statusName).toLowerCase()==='assigned'))){
   steps.push({label:'Initial call',date:o.initialCallDate,done:initialCallDone,fallback:'Recorded'});
  }
  steps.push({label:'Investigation',date:o.investigationStartedDate,done:!!plain(o.investigationStartedDate),fallback:'Started'});
@@ -5181,6 +5196,19 @@ function initActionsHome(){
 
 function initInitialContact(){
  var p=PREFILL||{};
+ var eligibility=p.initialCallEligibility||{},exempt=eligibility.required===false;
+ var eligibilityError=String(eligibility.error||'');
+ $('#initialPageTitle').textContent=exempt?'Start Investigation':'Initial Customer Call';
+ $('#actionsInitial').setAttribute('aria-label',exempt?'Start Investigation':'Initial Customer Call');
+ $('#initialPageIntro').textContent=exempt?'Review the complaint details before starting your investigation.':'Introduce yourself, set expectations and record the outcome before starting the investigation.';
+ $('#initialFlowLabel').textContent=exempt?'Review complaint':'Initial contact';
+ $('#initialCallCard').hidden=exempt;$('#initialOutcomeFields').hidden=exempt;$('#initialCallNotesFields').hidden=exempt;
+ $('#initialExemptSummary').hidden=!exempt;$('#initialDetailsSaved').hidden=exempt;
+ $('#initialExemptionReason').textContent=(eligibility.reasons||[]).map(function(reason){return reason==='Claims Management Company'?'Complaint submitted through a claims management company.':'Complaint type: Commission Disclosure.';}).join(' ');
+ $('#initialExemptIssue').textContent=String(p.overview?.customerIssueText||'').trim()||'No customer issue has been recorded yet.';
+ $('#initialExemptOutcome').textContent=String(p.overview?.customerIdealOutcomeText||'').trim()||'No ideal outcome has been recorded yet.';
+ $('#initialFooterCopy').textContent=exempt?'Starting the investigation will unlock the other complaint workspaces.':'Saved to Complaints Hub before the complaint moves to Investigation.';
+ if(eligibilityError&&p.statusName==='Assigned'){$('#initialError').textContent=eligibilityError;$('#initialError').hidden=false;}
  var first=String(p.customerName||'').trim().split(/\s+/)[0]||'the customer';
  var agent=String(p.assigneeName||'').trim().split(/\s+/)[0]||'your complaint handler';
  $('#initialCustomer').textContent=p.customerName||'the customer';
@@ -5227,7 +5255,7 @@ function initInitialContact(){
   $('#initialNotesRequired').hidden=!needNotes;
   $('#initialNotesCount').textContent=notes.value.length+' / 255 characters · short-text Complaints Hub field';
   $('#initialConfirmationText').textContent=outcome==='Spoke to customer'?'I confirm the introduction call was completed and these details are accurate.':'I confirm the initial contact outcome is accurately recorded and I am ready to start investigating.';
-  btn.disabled=initialBusy||!outcome||!check.checked||(needNotes&&(!noCallAccepted||notes.value.trim().length<10));
+  btn.disabled=initialBusy||!!eligibilityError||(!exempt&&(!outcome||!check.checked||(needNotes&&(!noCallAccepted||notes.value.trim().length<10))));
  }
  var noCallDialog=$('#initialNoCallDialog'),noCallAccepted=false;
  var noCallOption=document.querySelector('input[name="initialOutcome"][value="No call made"]');
@@ -5285,18 +5313,21 @@ function initInitialContact(){
   var inputStates=lockedInputs.map(function(el){return el.disabled;});lockedInputs.forEach(function(el){el.disabled=true;});
   btn.textContent='Saving & starting…';detailsSave.textContent='Saving…';
   try{
-   var payload={token:getToken(),action:'start_investigation',callOutcome:selected(),callNotes:notes.value.trim(),confirmed:check.checked};
+   var payload={token:getToken(),action:'start_investigation'};
+   if(!exempt)Object.assign(payload,{callOutcome:selected(),callNotes:notes.value.trim(),confirmed:check.checked});
    if(details)payload.requiredDetails=details;
    var response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
    var d=await response.json();
    if(!d.ok)throw Error((d.errors||[])[0]||'Unable to start investigation.');
    if(d.recordedAt){PREFILL.initialCall={outcome:payload.callOutcome,notes:payload.callNotes};if(PREFILL.overview)PREFILL.overview.initialCallDate=d.recordedAt;}
+   if(d.requiresDetails&&d.initialCallEligibility&&d.initialCallEligibility.required!==!exempt)throw Error('Initial call eligibility has changed. Refresh the form.');
    if(d.requiresDetails){openDetails(d);return;}
    if(d.statusName!=='Investigation')throw Error('Jira did not confirm the Investigation status. Please refresh.');
    if(detailsDialog.open)detailsDialog.close();
    if(typeof d.introducerName==='string'){PREFILL.introducerName=d.introducerName;$('#homeIntroducer').textContent=d.introducerName;}
    if(typeof d.dealershipName==='string'){PREFILL.dealershipName=d.dealershipName;$('#homeDealership').textContent=d.dealershipName;if(dealerEligible())dealerRefresh();}
-   PREFILL.statusName='Investigation';$('#homeStatus').textContent='Investigation';$('#postHomeTile').disabled=!canOpenPostResolution('Investigation');gotoActionsPage('home');showActionsSaveToast('Initial Customer Call recorded. Investigation started.');
+   if(d.initialCallEligibility)PREFILL.initialCallEligibility=d.initialCallEligibility;
+   PREFILL.statusName='Investigation';$('#homeStatus').textContent='Investigation';$('#postHomeTile').disabled=!canOpenPostResolution('Investigation');gotoActionsPage('home');showActionsSaveToast(d.initialCallEligibility?.required===false?'Investigation started.':'Initial Customer Call recorded. Investigation started.');
   }catch(e){var target=detailsDialog.open?detailsError:err;target.textContent=e.message;target.hidden=false;}
   finally{lockedInputs.forEach(function(el,i){el.disabled=inputStates[i];});initialBusy=false;btn.textContent='Start Investigation →';detailsSave.textContent='Save & Start Investigation';validate();validateDetails();}
  }
@@ -5304,7 +5335,7 @@ function initInitialContact(){
  detailsSave.addEventListener('click',function(){validateDetails();if(!detailsSave.disabled)submitInitial({introducerId:introSelect.value,dealershipName:dealerInput.value.trim(),noDealership:noDealer.checked});});
  // Restore the saved call on refresh, while requiring the handler to confirm it again.
  var savedCall=p.initialCall||{};
- if(p.statusName==='Assigned'&&p.overview?.initialCallDate&&savedCall.outcome){
+ if(!exempt&&p.statusName==='Assigned'&&p.overview?.initialCallDate&&savedCall.outcome){
   var savedRadio=Array.from(document.querySelectorAll('input[name="initialOutcome"]')).find(function(el){return el.value===savedCall.outcome;});
   if(savedRadio){savedRadio.checked=true;notes.value=savedCall.notes||'';noCallAccepted=savedCall.outcome==='No call made';}
  }
