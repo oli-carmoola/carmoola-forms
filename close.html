@@ -1316,6 +1316,8 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
 #triageWorkspace[hidden],#triageWorkspace [hidden],#preIssueBlock[hidden],#preIdealBlock[hidden],#preDescriptionBlock[hidden]{display:none!important}
 .triage-indent{margin:14px 0 0 47px}.triage-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 0 47px}.triage-toolbar a,.triage-linked a{color:var(--pink-dark);font-weight:700;text-decoration:none;font-size:13px}.triage-toolbar a:hover,.triage-linked a:hover{text-decoration:underline}.triage-options{display:flex;gap:10px;margin-top:12px}.triage-options label{display:flex;gap:8px;align-items:center;border:1px solid var(--line-strong);padding:11px 19px;border-radius:10px;cursor:pointer;font-weight:700}.triage-options label:has(input:checked){border-color:var(--pink);background:var(--tint-soft)}.triage-options input,.triage-confirm-check input{accent-color:var(--pink)}.triage-confirm-check{display:flex;gap:10px;align-items:flex-start;margin-top:15px;font-size:14px;font-weight:600;line-height:1.5}.triage-linked{font-size:13px;color:var(--muted)}.triage-linked>div{border:1px solid var(--line);padding:10px 12px;border-radius:9px;margin-bottom:7px;overflow-wrap:anywhere}.triage-proposal{padding:15px 17px;background:var(--tint-soft);border:1px solid #f1d8e6;border-radius:11px}.triage-proposal strong{font-size:19px}.triage-proposal p{margin:6px 0 0;color:var(--muted);font-size:13px}.triage-feedback{margin-top:12px;font-size:13px;line-height:1.5;color:var(--pink-dark);white-space:pre-wrap}.triage-submit-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}#triageComplete:disabled{background:#ddd7df;color:#756c79;box-shadow:none;opacity:1;cursor:not-allowed}.triage-missing{border-color:#e4b2bd!important}.triage-missing strong{color:#a02040!important}#triageWarnings{margin-top:14px}#triageWarnings ul{margin:6px 0;padding-left:18px}#triageConfirmModal{z-index:160}#preIdealBlock,#preDescriptionBlock{margin-top:16px}@media(max-width:710px){.triage-indent,.triage-toolbar{margin-left:0}.triage-submit-row{flex-wrap:wrap}}
 
+
+#actionsDealershipSupport .hub-panel{margin:14px 0;padding:20px}#actionsDealershipSupport textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 18px;resize:vertical;border:1px solid #dcd4df;border-radius:9px;padding:12px;font:inherit}#actionsDealershipSupport label{display:block;margin-top:12px}#actionsDealershipSupport .btn{margin-top:15px}#actionsDealershipSupport .post-alert{margin:12px 0}#actionsDealershipSupport [hidden],#dtsPostShortcut[hidden]{display:none!important}
 </style>
 
 <style>
@@ -1434,6 +1436,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
     <div class="home-brand"><img class="home-brand-logo" src="https://www.carmoola.co.uk/hubfs/carmoola-logo.svg" alt="Carmoola" loading="eager"><span class="home-brand-divider"></span><span class="home-brand-product">Complaint Actions</span></div>
     <div class="global-top-actions"><button type="button" class="global-home-btn" id="globalHomeBtn" hidden>⌂ &nbsp;Home</button><a class="home-jira-link" id="homeJiraLink" href="#">↖ &nbsp;Back to Complaint</a></div>
   </div>
+  <div id="dtsResultBanner" class="post-alert" role="status" hidden style="margin:12px 0"><span id="dtsResultText"></span> <button type="button" class="post-btn-secondary" id="dtsResultDismiss">Dismiss</button></div>
   <div class="home-summary">
     <div class="home-summary-head">
       <div><span class="home-kicker">COMPLAINT <span id="homeReference">—</span></span><h2 id="homeCustomerHero">Complaint overview</h2><div class="home-context" id="homeComplaintType">Complaint details</div></div>
@@ -1479,6 +1482,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
     <button type="button" class="rail-link" data-rail="review"><span class="rail-icon">▤</span><span>Financial Ombudsman</span></button>
     <button type="button" class="rail-link" data-rail="dealer"><span class="rail-icon">♧</span><span>Dealership Position</span></button>
     <button type="button" class="rail-link" data-rail="dealershipescalation" id="railDealershipEscalation" hidden><span class="rail-icon">↗</span><span>Dealership Escalation</span></button>
+    <button type="button" class="rail-link" data-rail="dealershipsupport" id="railDealershipSupport" hidden><span class="rail-icon">↔</span><span>Dealership Team Support</span></button>
     <button type="button" class="rail-link" data-rail="solicitor"><span class="rail-icon">⚖</span><span>Solicitor Escalation</span></button>
   </nav>
   <div class="rail-foot"><span class="rail-pulse"></span><span id="railStatus">Complaints Hub</span></div>
@@ -1724,6 +1728,7 @@ body.terminal-complaint #workspaceRail [data-rail]{pointer-events:none}
     <button type="button" class="actions-tile" id="homeRejectionTile"><span class="tile-top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 12h3M8 17h8M15 11v5M12.5 13.5h5"/></svg></span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Calculate Vehicle Rejection Loss</strong><small>Calculate and save the customer-side loss to Complaints Hub</small></span></button>
     <button type="button" class="actions-tile" id="dealerHomeTile" hidden data-go="dealer"><span class="tile-top"><span class="glyph">▣</span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Dealership Position</strong><small id="dealerHomeHint">Record trading or insolvency position</small></span></button>
     <button type="button" class="actions-tile" id="deHomeTile" hidden data-go="dealershipescalation"><span class="tile-top"><span class="glyph">↗</span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Dealership Escalation</strong><small>Set up recovery and manage automated dealership emails</small></span></button>
+    <button type="button" class="actions-tile" data-go="dealershipsupport" id="dtsHomeTile" hidden><span class="tile-top"><span class="glyph">↔</span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Dealership Team Support</strong><small>Request help from the Dealership Team</small></span></button>
     <button type="button" class="actions-tile" data-go="post" id="postHomeTile"><span class="tile-top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/><path d="M4 5v14"/></svg></span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Post-Resolution</strong><small id="postHomeHint">Follow-up actions after the complaint ends</small></span></button>
     <button type="button" class="actions-tile" data-go="closure"><span class="tile-top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6"/></svg></span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Complaint Closure</strong><small>Outcomes, redress and final costs</small></span></button>
     <button type="button" class="actions-tile" data-go="review" id="fosHomeTile"><span class="tile-top"><span class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H4V3h4z"/><path d="M15 3v5h5M8 12h8M8 16h5"/></svg></span><span class="arrow">↗</span></span><span class="tile-copy"><strong>Financial Ombudsman</strong><small id="fosHomeHint">Review Investigator and Ombudsman decisions</small></span></button>
@@ -1943,6 +1948,18 @@ Consider the appropriate resolution</textarea></label>
  <div class="de-workspace-hero"><span class="hub-overline">COMPLAINT WORKSPACE / DEALERSHIP</span><h2>Dealership Escalation</h2><p>Prepare the requested recovery, activate follow-ups and manage the correspondence in one place.</p></div>
  <div id="deStandaloneMount"></div>
 </section>
+<section id="actionsDealershipSupport" class="actions-page" hidden>
+ <div class="hub-heading"><div><span class="hub-overline">COMPLAINT WORKSPACE / TEAM SUPPORT</span><h2>Dealership Team Support</h2><p id="dtsSubtitle">Request assistance from the Dealership Team.</p></div><span class="post-chip" id="dtsStage">Loading…</span></div>
+ <div id="dtsNotice" class="post-alert" role="status" aria-live="polite" hidden></div>
+ <button type="button" class="post-btn-secondary" id="dtsRefresh">↻ Refresh details</button>
+ <div id="dtsContent" hidden>
+  <div class="hub-panel" style="margin-top:14px"><div class="hub-panel-title"><span class="hub-symbol">↔</span><div><h3>Complaint details</h3><p id="dtsDealer"></p><p id="dtsAssignee"></p><p id="dtsEmail"></p></div></div></div>
+  <div class="hub-panel" id="dtsPrior" hidden><h3>Previous Dealership Team handback</h3><p class="post-muted" id="dtsPriorDate"></p><strong>Actions completed</strong><p id="dtsPriorCompleted" style="white-space:pre-wrap"></p><strong>Outstanding actions / next steps</strong><p id="dtsPriorOutstanding" style="white-space:pre-wrap"></p><a id="dtsPriorLink" target="_blank" rel="noopener noreferrer" hidden>Open HubSpot record ↗</a></div>
+  <form id="dtsRequest" class="hub-panel" hidden><h3>Request support</h3><label for="dtsPrevious"><strong>Previous actions taken *</strong></label><p class="post-muted">Summarise the issue, contact attempts, who you spoke to, responses, blockers and any relevant deadlines.</p><textarea id="dtsPrevious" rows="7" maxlength="10000" required></textarea><label for="dtsHelp"><strong>Support required *</strong></label><p class="post-muted">Explain the desired outcome, amounts, deadline, dealership contacts and consequences if they do not cooperate.</p><textarea id="dtsHelp" rows="7" maxlength="10000" required></textarea><div class="post-alert">Any active automated dealership escalation emails will be deactivated before the referral. They will not restart automatically on handback.</div><label class="pr-choice"><input id="dtsConfirmRequest" type="checkbox" required> I confirm the complaint should be sent to the Dealership Team.</label><button type="submit" class="btn" id="dtsRequestBtn">Request Dealership Team Support →</button></form>
+  <div id="dtsCurrent" class="hub-panel" hidden><h3>Original support request</h3><p class="post-muted" id="dtsRequestedDate"></p><strong>Previous actions taken</strong><p id="dtsReadPrevious" style="white-space:pre-wrap"></p><strong>Support required</strong><p id="dtsReadHelp" style="white-space:pre-wrap"></p></div>
+  <form id="dtsReturn" class="hub-panel" hidden><h3>Dealership Team response</h3><label for="dtsCompleted"><strong>Actions completed *</strong></label><textarea id="dtsCompleted" rows="6" maxlength="10000" required></textarea><label for="dtsOutstanding"><strong>Outstanding actions / next steps *</strong></label><textarea id="dtsOutstanding" rows="6" maxlength="10000" required></textarea><label for="dtsLink"><strong>HubSpot link (optional)</strong></label><input id="dtsLink" type="url" maxlength="2000" placeholder="https://" style="width:100%"><div class="post-alert" id="dtsDestination"></div><label class="pr-choice"><input id="dtsConfirmReturn" type="checkbox" required> I confirm the complaint is ready to return to the Complaints Team.</label><button type="submit" class="btn" id="dtsReturnBtn">Return to Complaints Team →</button></form>
+ </div>
+</section>
 <section id="actionsPost" class="actions-page">
   <div class="hub-heading"><div><span class="hub-overline">COMPLAINT WORKSPACE <span class="hub-slash">/</span> RECOVERY</span><h2>Post-Resolution Hub</h2><p>Everything that needs to happen after a complaint decision, in one place.</p></div><span class="post-chip" id="postStageChip">Loading…</span></div>
   <div id="prDashboard" class="hub-dashboard" hidden>
@@ -1957,6 +1974,7 @@ Consider the appropriate resolution</textarea></label>
   </div>
 
 
+  <div id="dtsPostShortcut" class="hub-panel" hidden><div class="hub-panel-title"><span class="hub-symbol">↔</span><div><h3>Dealership Team Support</h3><p>Ask the Dealership Team to help with recovery or other dealership actions.</p></div></div><button type="button" class="hub-btn hub-btn-primary" data-go="dealershipsupport">Request Dealership Team Support →</button></div>
   <div id="dePostMount"></div>
   <section class="hub-panel de-card hub-escalation" id="deConsole" hidden aria-label="Dealership escalation emails">
     <div class="hub-panel-title"><span class="hub-symbol">✉</span><div><h3>Dealership escalation</h3><p>Automatic follow-ups with the dealership, managed from here.</p></div><span class="de-chip" id="deStatus">Loading…</span></div>
@@ -4022,7 +4040,7 @@ function prUpdateDestinationPreview(){
 }
 
 var PR_DRAFT_RENDERED_REVISION='';
-function prRender(){var p=POST_DATA,s=PREFILL.statusName,nonOut=['Investigation','Holding Letter Due','Final Response Due','Ombudsman Investigation'];var target=s==='Complaint Closed'?'REOPEN':(s==='Outsourced'||s==='FOS Investigation'||nonOut.includes(s))?prEntryTarget(false):'';var active=['Post-Resolution Tasks','Partner Funds Outstanding'].includes(s);$('#postStageChip').textContent=s||'Unknown status';$('#postTransition').hidden=!target;$('#postWorkspace').hidden=!(active||(target&&prOpeningStarted));$('#postNotAvailable').hidden=!!target||active;$('#prDashboard').hidden=!active||!$('#postWorkspace').classList.contains('pr-editor-hidden')&&prOpeningStarted;$('#postWorkspace').classList.toggle('pr-editor-hidden',active&&!prOpeningStarted&&!$('#postWorkspace').classList.contains('pr-details-modal'));if(active){$('#prDashboard').hidden=false;prDisplayTasks();}
+function prRender(){var p=POST_DATA,s=PREFILL.statusName;if(s==='Partner Funds Outstanding'){ $('#deConsole').hidden=true;$('#deModal').hidden=true;$('#railDealershipEscalation').hidden=true;$('#railDealershipEscalation').disabled=true;$('#deHomeTile').hidden=true; }var nonOut=['Investigation','Holding Letter Due','Final Response Due','Ombudsman Investigation'];var target=s==='Complaint Closed'?'REOPEN':(s==='Outsourced'||s==='FOS Investigation'||nonOut.includes(s))?prEntryTarget(false):'';var active=['Post-Resolution Tasks','Partner Funds Outstanding'].includes(s);$('#postStageChip').textContent=s||'Unknown status';$('#postTransition').hidden=!target;$('#postWorkspace').hidden=!(active||(target&&prOpeningStarted));$('#postNotAvailable').hidden=!!target||active;$('#prDashboard').hidden=!active||!$('#postWorkspace').classList.contains('pr-editor-hidden')&&prOpeningStarted;$('#postWorkspace').classList.toggle('pr-editor-hidden',active&&!prOpeningStarted&&!$('#postWorkspace').classList.contains('pr-details-modal'));if(active){$('#prDashboard').hidden=false;prDisplayTasks();}
   if(target==='REOPEN'){$('#postBeginOpening').disabled=!!finalResponseGateMessage();$('#postTransitionTitle').textContent='Reopen this complaint';$('#postTransitionDesc').textContent=finalResponseGateMessage()||'This complaint is closed. Reopen it for further recovery or outstanding tasks without changing the existing recovery history.';$('#postBeginOpening').textContent='Reopen complaint';$('#postTransitionStart').hidden=false;$('#postTransitionInstructions').hidden=true;}else if(target){var blocker=prDecisionBlocker();$('#postBeginOpening').disabled=!!blocker;$('#postTransitionTitle').textContent=blocker?'Decision required before Post-Resolution':'Move to Post-Resolution';$('#postTransitionDesc').textContent=blocker||('This complaint is currently in '+s+'. Choose whether there are funds to recover or tasks only. Your choice determines the destination.');$('#postBeginOpening').textContent='Choose Post-Resolution Route';$('#postTargetStatus').textContent=target;$('#postOpeningSaveLabel').textContent='Save & Move to '+target;$('#postTransitionStart').hidden=prOpeningStarted;$('#postTransitionInstructions').hidden=!prOpeningStarted;$('#postSave').textContent='Save & Move to '+target;}else{$('#postSave').textContent=prFinancialMode==='correct'?'Save corrected original breakdown':'Save non-financial details';}
   if(!active&&!target)return;
   $('#postVehicle').value=(p.auction&&p.auction.sold)?'Carmoola Auction — Completed':(p.vehicleResolution||'Not Yet Decided');prRenderVehicle();prRenderSuspense();
@@ -4279,12 +4297,13 @@ function deTimeline(rows,warning){
  if(warning)deNotice([deTicketNotice(DE_STATE),warning].filter(Boolean).join(' '));
 }
 async function deFetch(){
+ if(!deCanAccess())return;
  var seq=++DE_FETCH_SEQ;deNotice('Loading dealership escalation…');$('#deOpenModal').disabled=true;$('#deTicketChecks').hidden=true;$('#deModalTicketChecks').hidden=true;
  try{var response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:getToken(),action:'dealership_escalation_get'})});var data=await response.json();if(!response.ok||!data.ok)throw Error((data.errors||[])[0]||'Unable to retrieve escalation');if(seq!==DE_FETCH_SEQ)return;DE_STATE=data.escalation;DE_EDITABLE=data.editable;DE_CAN_DRAFT=data.canDraft;DE_LOADED=true;PREFILL.dealershipRecoveryDraft=data.draft||null;PREFILL.dealershipRecoveryDraftError='';deRender();deNotice(deTicketNotice(DE_STATE));deTimeline(data.emails,data.historyWarning);}
  catch(error){if(seq!==DE_FETCH_SEQ)return;DE_EDITABLE=false;$('#deOpenModal').disabled=true;deNotice('Could not load dealership escalation: '+error.message);$('#deTimeline').textContent='Email timeline unavailable.';}
 }
 async function deSubmit(operation,button,structured=false){
- if(DE_BUSY||!DE_EDITABLE)return;
+ if(DE_BUSY||!DE_EDITABLE||!deCanAccess())return;
  ++DE_FETCH_SEQ;
  var payload={token:getToken(),action:'dealership_escalation_manage',operation,confirmed:true};
  if(structured){payload.escalationType=$('#deDraftType').value;payload.explanation=$('#deDraftExplanation').value.trim();payload.expectedDraftRevision=PREFILL.dealershipRecoveryDraft?.revision||'';payload.recoveryDraft={deduction:$('#deDraftDeduction').value,depositRefunded:$('#deDraftDeposit').checked,depositDeduction:$('#deDraftDepositDeduction').value,adjustments:deDraftRows()};if(!payload.escalationType||payload.explanation.length<10){deNotice('Select an escalation type and explain the action required (at least 10 characters).');return;}}
@@ -4503,14 +4522,42 @@ function initPreassignment(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('preDekraOverlay').hidden)close();});
 }
 
-function deCanAccess(){var s=PREFILL.statusName;return ['Post-Resolution Tasks','Partner Funds Outstanding'].includes(s)||(['Investigation','Holding Letter Due','Final Response Due','FOS Investigation','Ombudsman Investigation','FOS Decision Review'].includes(s)&&dealerNonOutsourced());}
+
+function dtsActive(){return PREFILL?.statusName==='Dealership Team Support';}
+function dtsCanRequest(){return ['Investigation','Post-Resolution Tasks'].includes(PREFILL?.statusName)&&!prIsOutsourced();}
+function dtsCanAccess(){return dtsActive()||dtsCanRequest();}
+var DTS_BUSY=false,DTS_DATA=null;
+function dtsNotice(text){$('#dtsNotice').textContent=text||'';$('#dtsNotice').hidden=!text;}
+async function dtsCall(action,extra={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:getToken(),action,...extra})});const d=await r.json();if(!d.ok)throw Error((d.errors||[]).join(' ')||'Could not complete dealership support action.');return d;}
+function dtsRender(s){
+ $('#dtsContent').hidden=false;$('#dtsStage').textContent=s.status;$('#dtsSubtitle').textContent=s.active?'Review the request and return the complaint when support is complete.':'Request assistance from the Dealership Team.';
+ $('#dtsDealer').textContent=(s.dealership||'Dealership not recorded')+' · '+s.dealerStatus;$('#dtsAssignee').textContent='Complaint handler: '+(s.assignee||'Not recorded');$('#dtsEmail').textContent='Automated dealership emails: '+s.emailStatus;
+ $('#dtsRequest').hidden=!s.eligible;$('#dtsCurrent').hidden=!s.active;$('#dtsReturn').hidden=!s.active;
+ $('#dtsRequestedDate').textContent='Requested: '+(formatDisplayDate(s.requestedDate)||'Not recorded');$('#dtsReadPrevious').textContent=s.previous||'Not recorded';$('#dtsReadHelp').textContent=s.help||'Not recorded';
+ $('#dtsDestination').textContent=s.destination?'Return destination: '+s.destination:s.destinationError||'Return destination could not be verified.';
+ const p=s.lastReturn;$('#dtsPrior').hidden=!p;$('#dtsPriorDate').textContent=p?'Previous handback: '+formatDisplayDate(p.returnedAt)+' · '+p.destination:'';$('#dtsPriorCompleted').textContent=p?.completed||'';$('#dtsPriorOutstanding').textContent=p?.outstanding||'';
+ const a=$('#dtsPriorLink');a.hidden=true;if(p?.hubspotLink){try{const u=new URL(p.hubspotLink);if(u.protocol==='https:'){a.href=u.href;a.hidden=false;}}catch(_){}}
+ dtsValidate();
+}
+function dtsValidate(){const req=$('#dtsRequest'),ret=$('#dtsReturn');$('#dtsRequestBtn').disabled=DTS_BUSY||!DTS_DATA?.eligible||!req.checkValidity()||!$('#dtsPrevious').value.trim()||!$('#dtsHelp').value.trim();$('#dtsReturnBtn').disabled=DTS_BUSY||!DTS_DATA?.active||!DTS_DATA?.destination||!ret.checkValidity()||!$('#dtsCompleted').value.trim()||!$('#dtsOutstanding').value.trim();$('#dtsRefresh').disabled=DTS_BUSY;}
+async function dtsLoad(){if(DTS_BUSY||!dtsCanAccess())return;DTS_BUSY=true;dtsValidate();dtsNotice('Loading dealership support details…');try{const d=await dtsCall('dealership_support_get');DTS_DATA=d.support;dtsRender(DTS_DATA);dtsNotice('');}catch(e){DTS_DATA=null;$('#dtsContent').hidden=true;dtsNotice(e.message);}finally{DTS_BUSY=false;dtsValidate();}}
+async function dtsSubmit(kind){if(DTS_BUSY)return;const request=kind==='request',form=$(request?'#dtsRequest':'#dtsReturn');if(!form.reportValidity())return;DTS_BUSY=true;dtsValidate();dtsNotice(request?'Sending to the Dealership Team…':'Returning to the Complaints Team…');try{const d=await dtsCall(request?'dealership_support_request':'dealership_support_handback',request?{previous:$('#dtsPrevious').value,help:$('#dtsHelp').value,confirmed:$('#dtsConfirmRequest').checked}:{completed:$('#dtsCompleted').value,outstanding:$('#dtsOutstanding').value,hubspotLink:$('#dtsLink').value,confirmed:$('#dtsConfirmReturn').checked});
+ // Reload authoritative status and keep a non-sensitive result message through navigation.
+ const message=(request?'Sent to the Dealership Team.':'Returned to '+d.statusName+'.')+(d.warnings?.length?' '+d.warnings.join(' '):'');
+ try{sessionStorage.setItem('dts-result:'+PREFILL.issueKey,JSON.stringify({message,warning:!!d.warnings?.length}));}catch(_){}
+ const u=new URL(location.href);u.searchParams.set('page',request?'dealershipsupport':d.statusName==='Post-Resolution Tasks'?'post':'home');location.assign(u.href);
+ }catch(e){dtsNotice(e.message);DTS_BUSY=false;dtsValidate();}}
+function dtsInit(){$('#dtsResultDismiss').addEventListener('click',()=>{$('#dtsResultBanner').hidden=true;});['#dtsRequest','#dtsReturn'].forEach(sel=>$(sel).addEventListener('input',dtsValidate));$('#dtsRequest').addEventListener('submit',e=>{e.preventDefault();dtsSubmit('request');});$('#dtsReturn').addEventListener('submit',e=>{e.preventDefault();dtsSubmit('handback');});$('#dtsRefresh').addEventListener('click',dtsLoad);try{const k='dts-result:'+PREFILL.issueKey,m=sessionStorage.getItem(k);if(m){sessionStorage.removeItem(k);const result=JSON.parse(m);if(result.warning){$('#dtsResultText').textContent=result.message;$('#dtsResultBanner').hidden=false;}else showActionsSaveToast(result.message);}}catch(_){}}
+
+function deCanAccess(){var s=PREFILL.statusName;return (s==='Post-Resolution Tasks'&&!prIsOutsourced())||(['Investigation','Holding Letter Due','Final Response Due','FOS Investigation','Ombudsman Investigation','FOS Decision Review'].includes(s)&&dealerNonOutsourced());}
 function hubUpdateRail(page){
- var rail=$('#workspaceRail'),preGate=isPreassignmentStatus(PREFILL.statusName),shown=true,initialGate=PREFILL.statusName==='Assigned',terminalGate=isTerminalStatus(PREFILL.statusName);
+ var rail=$('#workspaceRail'),preGate=isPreassignmentStatus(PREFILL.statusName),shown=true,initialGate=PREFILL.statusName==='Assigned',terminalGate=isTerminalStatus(PREFILL.statusName),supportGate=dtsActive();
  rail.hidden=!shown;$('#railMobileToggle').hidden=!shown;document.body.classList.toggle('actions-with-rail',shown);
  if(shown){$('#railCaseRef').textContent=PREFILL.issueKey||'Complaint';$('#railCustomer').textContent=PREFILL.customerName||'';$('#railStatus').textContent=initialGate?(PREFILL.initialCallEligibility?.required===false?'Ready to start investigation':'Initial call required'):(PREFILL.statusName||'Complaints Hub');}
  updateClosedVehicleControls();
  $('#railDealershipEscalation').hidden=!deCanAccess()||terminalGate||preGate||initialGate;
  $('#deHomeTile').hidden=!deCanAccess();
+ $('#railDealershipSupport').hidden=!dtsCanAccess();$('#dtsHomeTile').hidden=!dtsCanRequest();$('#dtsPostShortcut').hidden=PREFILL.statusName!=='Post-Resolution Tasks'||!dtsCanRequest();
  $('#railCustomerUpdates').hidden=String(PREFILL.complaintType||'').trim().toLowerCase()!=='vehicle issues';
  var suspenseCount=Number(PREFILL.suspensePayments?.matchCount||0);
  var suspenseAvailable=Number.isFinite(suspenseCount)&&suspenseCount>0;
@@ -4519,16 +4566,16 @@ function hubUpdateRail(page){
  var exempt=PREFILL.initialCallEligibility?.required===false;$('#railInitialLabel').textContent=exempt?'Start Investigation':'Initial Customer Call';$('#railInitialIcon').textContent=exempt?'→':'☎';
  var preLink=$('#railPreassignment');preLink.hidden=!preGate;
  if(preGate)$('#railPreassignmentLabel').textContent=PREFILL.statusName||'Complaint Triage';
- rail.classList.toggle('rail-is-gated',initialGate||preGate||terminalGate);
+ rail.classList.toggle('rail-is-gated',initialGate||preGate||terminalGate||supportGate);
  document.querySelectorAll('[data-rail]').forEach(function(b){
   var target=b.dataset.rail;
-  var allowed=terminalGate?false:preGate?target==='preassignment':initialGate?target==='initial':(target!=='preassignment'&&target!=='initial'&&(target==='home'||target==='post'&&canOpenPostResolution(PREFILL.statusName)||target==='review'&&PREFILL.fosApplicable||target==='solicitor'&&solarisCanAccess()||!['post','review','solicitor'].includes(target)));
+  var allowed=supportGate?target==='dealershipsupport':terminalGate?false:preGate?target==='preassignment':initialGate?target==='initial':(target!=='preassignment'&&target!=='initial'&&(target==='home'||target==='post'&&canOpenPostResolution(PREFILL.statusName)||target==='review'&&PREFILL.fosApplicable||target==='solicitor'&&solarisCanAccess()||target==='dealershipescalation'&&deCanAccess()||target==='dealershipsupport'&&dtsCanAccess()||!['post','review','solicitor','dealershipescalation','dealershipsupport'].includes(target)));
   b.disabled=!allowed;b.classList.toggle('is-active',target===page);b.setAttribute('aria-current',target===page?'page':'false');
  });
  rail.classList.remove('rail-open');
 }
 function hubOpenDealModal(){
- if(!DE_STATE||!DE_EDITABLE||DE_BUSY)return;
+ if(!DE_STATE||!DE_EDITABLE||DE_BUSY||!deCanAccess())return;
  var started=!!DE_STATE.level;
  $('#deModalTitle').textContent=started?'Manage dealership escalation':'Set up dealership escalation';
  $('#deModalSubtitle').textContent=started?'Changes to escalation settings affect future emails only.':'Save a recovery proposal or activate scheduled follow-ups.';
@@ -4540,6 +4587,8 @@ function hubOpenDealModal(){
 function hubCloseDealModal(force=false){if(DE_BUSY&&!force)return;$('#deModal').hidden=true;$('#deOpenModal').focus();}
 function isTerminalStatus(status){return ['complaint closed','complaint withdrawn'].includes(String(status||'').trim().toLowerCase());}
 function gotoActionsPage(page){
+  if(dtsActive()&&page!=='dealershipsupport')return;
+  if(page==='dealershipsupport'&&!dtsCanAccess())return;
   if(isTerminalStatus(PREFILL.statusName)&&page!=='terminal')return;
   if(page!=='rejection'&&ACTION_PAGE==='rejection'&&homeRejectionDirect){closeRejSides();rejWork=null;homeRejectionDirect=false;setRejectionPageMode(false);}
   if(closureRecoveryModalOpen)closeClosureRecoveryModal();
@@ -4563,7 +4612,7 @@ function gotoActionsPage(page){
   document.body.classList.toggle('actions-on-home',false);
   document.body.classList.toggle('actions-overview',page==='home');
   document.body.classList.toggle('actions-in-workspace',page!=='home');
-  $('#globalHomeBtn').hidden=page==='home'||page==='preassignment'||page==='initial'||page==='terminal';
+  $('#globalHomeBtn').hidden=page==='home'||page==='preassignment'||page==='initial'||page==='terminal'||dtsActive();
   $('#actionsPreassignment').hidden=page!=='preassignment';
   $('#actionsPreassignment').classList.toggle('active',page==='preassignment');
   $('#actionsInitial').hidden=page!=='initial';
@@ -4577,6 +4626,8 @@ function gotoActionsPage(page){
   $('#actionsSuspense').hidden=page!=='suspense';
   $('#actionsSuspense').classList.toggle('active',page==='suspense');
   $('#actionsPost').classList.toggle('active',page==='post');
+  $('#actionsDealershipSupport').hidden=page!=='dealershipsupport';$('#actionsDealershipSupport').classList.toggle('active',page==='dealershipsupport');
+  if(page==='dealershipsupport')dtsLoad();
   $('#actionsDealer').classList.toggle('active',page==='dealer');
   $('#actionsDealershipEscalation').hidden=page!=='dealershipescalation';
   $('#actionsDealershipEscalation').classList.toggle('active',page==='dealershipescalation');
@@ -4595,14 +4646,14 @@ function gotoActionsPage(page){
   if(page==='initialdealer')ideLoad();
   if(page==='rootcause')rcaRender();
   if(page==='letters'){lettersRefresh();fourLoad();}
-  if(page==='post' && POST_DATA){prRender();solarisRefresh();prAutoReconcile();$('#dePostMount').appendChild($('#deConsole'));$('#deConsole').hidden=!['Post-Resolution Tasks','Partner Funds Outstanding'].includes(PREFILL.statusName);if(!$('#deConsole').hidden)deFetch();}
+  if(page==='post' && POST_DATA){prRender();solarisRefresh();prAutoReconcile();$('#dePostMount').appendChild($('#deConsole'));$('#deConsole').hidden=PREFILL.statusName!=='Post-Resolution Tasks'||prIsOutsourced();if(!$('#deConsole').hidden)deFetch();}
   else if(page==='dealershipescalation'){$('#deStandaloneMount').appendChild($('#deConsole'));$('#deConsole').hidden=false;deFetch();}
   else{$('#deConsole').hidden=true;}
   $('#closureShell').style.display=page==='closure'?'':'none';
   $('#reviewShell').classList.toggle('active',page==='review');
   $('#reviewViewSwitch').hidden=true;
   $('#actionsNav').hidden=true;
-  $('#actionsCurrent').textContent={'terminal':'/ Complaint ended','preassignment':'/ Triage','closure':'/ Complaint Closure','running':'/ Running Costs','suspense':'/ Suspense Payments','review':'/ Financial Ombudsman','post':'/ Post-Resolution','rejection':'/ Vehicle Rejection Loss','solicitor':'/ Solicitor Escalation','letters':'/ Letters & Responses','dealer':'/ Dealership Position','dealershipescalation':'/ Dealership Escalation','initialdealer':'/ Initial Dealership Email','dekra':'/ DEKRA Inspection Request','rootcause':'/ Root Cause Analysis','updates':'/ Automated Customer Updates'}[page]||'';
+  $('#actionsCurrent').textContent={'terminal':'/ Complaint ended','preassignment':'/ Triage','closure':'/ Complaint Closure','running':'/ Running Costs','suspense':'/ Suspense Payments','review':'/ Financial Ombudsman','post':'/ Post-Resolution','rejection':'/ Vehicle Rejection Loss','solicitor':'/ Solicitor Escalation','letters':'/ Letters & Responses','dealer':'/ Dealership Position','dealershipescalation':'/ Dealership Escalation','dealershipsupport':'/ Dealership Team Support','initialdealer':'/ Initial Dealership Email','dekra':'/ DEKRA Inspection Request','rootcause':'/ Root Cause Analysis','updates':'/ Automated Customer Updates'}[page]||'';
   $('#footer').hidden=page!=='closure'&&!terminalClosureOpen;
   $('#manageBtn').style.display=page==='closure'?'':'none';
   $('#closedBanner').style.display=(page==='closure'&&PREFILL.alreadyClosed&&$('#unlockBtn').dataset.unlocked!=='1')?'block':'none';
@@ -5231,7 +5282,8 @@ function initActionsHome(){
   $('#overviewSolicitorLink').addEventListener('click',function(){gotoActionsPage('solicitor');});
   overviewRender();
   initTerminalComplaint();
-  gotoActionsPage(isTerminalStatus(p.statusName)?'terminal':isPreassignmentStatus(p.statusName)?'preassignment':p.statusName==='Assigned'?'initial':'home');
+  dtsInit();
+  gotoActionsPage(dtsActive()?'dealershipsupport':isTerminalStatus(p.statusName)?'terminal':isPreassignmentStatus(p.statusName)?'preassignment':p.statusName==='Assigned'?'initial':'home');
 }
 
 
@@ -6072,13 +6124,13 @@ function ideInit(){
 // Stable, case-sensitive workspace slugs for AI-generated links. No database required.
 const ACTION_DEEP_LINK_PAGES=new Set([
   'home','initial','closure','running','suspense','review','post',
-  'dealer','dealershipescalation','initialdealer','dekra','rejection','solicitor',
+  'dealer','dealershipescalation','dealershipsupport','initialdealer','dekra','rejection','solicitor',
   'letters','rootcause','updates'
 ]);
 function openRequestedActionsPage(){
-  const defaultPage=isTerminalStatus(PREFILL.statusName)?'terminal':isPreassignmentStatus(PREFILL.statusName)?'preassignment':PREFILL.statusName==='Assigned'?'initial':'home';
+  const defaultPage=dtsActive()?'dealershipsupport':isTerminalStatus(PREFILL.statusName)?'terminal':isPreassignmentStatus(PREFILL.statusName)?'preassignment':PREFILL.statusName==='Assigned'?'initial':'home';
   const requested=(new URLSearchParams(window.location.search).get('page')||'').trim().toLowerCase();
-  if(!requested||requested===defaultPage||isPreassignmentStatus(PREFILL.statusName)||isTerminalStatus(PREFILL.statusName))return;
+  if(!requested||requested===defaultPage||isPreassignmentStatus(PREFILL.statusName)||isTerminalStatus(PREFILL.statusName)||dtsActive())return;
   // Initial contact is a mandatory Assigned-stage action, not a shortcut at other stages.
   if(!ACTION_DEEP_LINK_PAGES.has(requested)||(requested==='initial'&&PREFILL.statusName!=='Assigned'))return;
   // Reuse the exact button handler because rejection has additional calculator setup.
@@ -6131,7 +6183,7 @@ boot();
  function setStatus(text,thinking=false){status.textContent=text;status.classList.toggle('miles-thinking',thinking);scroll.scrollTop=scroll.scrollHeight;}
  function suggestions(){const s=el('milesSuggestions');s.replaceChildren();const stage=String(PREFILL?.statusName||'').toLowerCase();const qs=['Summarise this complaint','What should I do next?',stage.includes('fos')?'Review our position against the FOS decision':stage.includes('post-resolution')?'What recovery actions are outstanding?':'What evidence is missing?','Review the customer’s requested outcome'];for(const q of qs){const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>ask(q));s.append(b);}s.hidden=history.length>0;}
  function reset(){sequence++;controller?.abort();controller=null;history=[];busy=false;scroll.querySelectorAll('.miles-message').forEach(x=>x.remove());el('milesWelcome').hidden=false;input.value='';setStatus('');suggestions();ready();}
- function sync(){const key=PREFILL?.issueKey||'';if(!key)return false;const token=getToken();if(key!==activeKey||token!==activeToken){activeKey=key;activeToken=token;reset();}el('milesContext').textContent='CONTEXT · '+key;launcher.hidden=false;el('milesToolbar').hidden=false;return true;}
+ function sync(){const key=PREFILL?.issueKey||'';if(!key)return false;const token=getToken();if(key!==activeKey||token!==activeToken){activeKey=key;activeToken=token;reset();}el('milesContext').textContent='CONTEXT · '+key;launcher.hidden=dtsActive();el('milesToolbar').hidden=false;if(dtsActive())panel.hidden=true;return !dtsActive();}
  function appendText(node,text){ // Render only text and safe HTTPS links; never insert model HTML.
   const re=/<(https:\/\/[^\s<>|]+)(?:\|([^<>]+))?>|\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)|\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/g;let last=0;for(const match of text.matchAll(re)){node.append(document.createTextNode(text.slice(last,match.index)));if(match[1]||match[4]){const url=new URL(match[1]||match[4]);const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=match[2]||match[3]||url.hostname;node.append(a);}else{const b=document.createElement('strong');b.textContent=match[5]||match[6];node.append(b);}last=match.index+match[0].length;}node.append(document.createTextNode(text.slice(last)));}
  function bubble(role,text){const node=document.createElement('div');node.className='miles-message '+role;try{appendText(node,text);}catch{node.textContent=text;}if(role==='assistant'){const b=document.createElement('button');b.type='button';b.className='miles-copy';b.textContent='Copy response';b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied';}catch{b.textContent='Copy unavailable';}};node.append(b);}scroll.insertBefore(node,status);scroll.scrollTop=scroll.scrollHeight;return node;}
